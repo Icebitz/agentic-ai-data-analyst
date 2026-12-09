@@ -1,0 +1,65 @@
+# Local stack: synthetic data init -> API (DuckDB + local PySpark) -> Next.js UI.
+# No AWS access is needed. The code sandbox stays disabled here because enabling it would require
+# mounting the Docker socket into the API container (see docs/design.md).
+name: agentic-analyst
+
+x-hardening: &hardening
+  read_only: true
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: ["ALL"]
+  tmpfs:
+    - /tmp:size=1g
+
+services:
+  init-data:
+    build: .
+    <<: *hardening
+    command: ["python", "scripts/prepare_data.py", "--engine", "arrow"]
+    volumes:
+      - analyst-data:/app/data
+
+  api:
+    build: .
+    <<: *hardening
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATA_DIR: /app/data
+      HOME: /tmp
+      EXECUTION_MODE: local
+      SANDBOX_ENABLED: "false"
+      CORS_ORIGINS: '["http://localhost:${WEB_PORT:-3000}"]'
+    volumes:
+      - analyst-data:/app/data
+    ports:
+      - "127.0.0.1:${API_PORT:-8000}:8000"
+    depends_on:
+      init-data:
+        condition: service_completed_successfully
+    deploy:
+      resources:
+        limits:
+          cpus: "2"
+          memory: 3g
+    restart: unless-stopped
+
+  web:
+    build: ./frontend
+    <<: *hardening
+    environment:
+      BACKEND_URL: http://api:8000
+    ports:
+      - "127.0.0.1:${WEB_PORT:-3000}:3000"
+    depends_on:
+      api:
+        condition: service_healthy
+    deploy:
+      resources:
+        limits:
+          cpus: "1"
+          memory: 512m
+    restart: unless-stopped
+
+volumes:
+  analyst-data:

@@ -1,0 +1,17 @@
+# Copy to terraform.tfvars (git-ignored) and adjust.
+project     = "agentic-analyst"
+environment = "dev"
+region      = "us-east-1"
+
+# Cost guardrails
+athena_bytes_scanned_cutoff = 1073741824 # 1 GiB per query
+emr_max_cpu                 = "8 vCPU"
+emr_max_memory              = "32 GB"
+emr_idle_timeout_minutes    = 5
+monthly_budget_usd          = 25
+alert_email                 = "" # set to enable the budget alert
+
+# Optional
+enable_emr            = true
+enable_lake_formation = false # requires Lake Formation admin; see README
+force_destroy         = true  # demo convenience: lets `terraform destroy` remove data

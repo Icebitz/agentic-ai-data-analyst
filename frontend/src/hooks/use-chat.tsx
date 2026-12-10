@@ -49,18 +49,19 @@ function applyEvent(turn: ChatTurn, e: RunEvent): ChatTurn {
       },
     ];
   } else if (e.type === "tool_call_finished") {
-    next.toolCalls = turn.toolCalls.map((c) =>
-      c.id === e.id
-        ? {
-            ...c,
-            status: e.status as ToolCall["status"],
-            ok: e.status === "ok",
-            duration_ms: (e.duration_ms as number) ?? null,
-            summary: String(e.summary ?? ""),
-            error: (e.error as ToolCall["error"]) ?? null,
-          }
-        : c,
-    );
+    let matched = false;
+    next.toolCalls = turn.toolCalls.map((c) => {
+      if (matched || c.id !== e.id || c.status !== "running") return c;
+      matched = true;
+      return {
+        ...c,
+        status: e.status as ToolCall["status"],
+        ok: e.status === "ok",
+        duration_ms: (e.duration_ms as number) ?? null,
+        summary: String(e.summary ?? ""),
+        error: (e.error as ToolCall["error"]) ?? null,
+      };
+    });
   }
   return next;
 }

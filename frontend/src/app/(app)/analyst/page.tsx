@@ -108,8 +108,8 @@ function TurnView({ turn, selected, onSelect }: { turn: ChatTurn; selected: bool
 
         {turn.pending && turn.toolCalls.length > 0 && (
           <div className="mb-2 flex flex-wrap gap-1.5">
-            {turn.toolCalls.map((c) => (
-              <span key={c.id} className="inline-flex items-center gap-1 rounded border bg-muted/40 px-1.5 py-0.5 font-mono text-[10px]">
+            {turn.toolCalls.map((c, i) => (
+              <span key={`${c.id}-${i}`} className="inline-flex items-center gap-1 rounded border bg-muted/40 px-1.5 py-0.5 font-mono text-[10px]">
                 {c.status === "running" ? <Loader2 className="size-2.5 animate-spin" /> : <span className={cn("size-1.5 rounded-full", c.status === "ok" ? "bg-success" : "bg-destructive")} />}
                 {c.tool}
               </span>

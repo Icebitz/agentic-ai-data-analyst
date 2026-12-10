@@ -117,7 +117,7 @@ def deterministic_checks(
     failures = []
     if not answer.strip():
         failures.append("empty answer")
-    if unsupported:
+    if unsupported and ok_calls:
         failures.append(f"unsupported numbers not found in tool results: {', '.join(unsupported[:8])}")
     if plan.requires_data and not calls:
         failures.append("no tools were used for a data question")

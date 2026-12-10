@@ -15,6 +15,7 @@ from app.agents import mock_llm
 from app.agents.llm import add_usage
 from app.core.config import get_settings
 from app.core.errors import BudgetExceeded
+from app.core.logging import new_id
 from app.mcp.client import SERVER_NAME, mcp_session, stdio_config
 from app.mcp.tools import TOOL_NAMES
 from app.models.agent import AgentOutcome, Plan, ToolCall
@@ -89,10 +90,10 @@ class MockDataAgent:
             tools = await client.list_tools()
             await emit("mcp_tools_discovered", tools=[t["name"] for t in tools])
             available = {t["name"] for t in tools}
-            for i, (name, args) in enumerate(program, 1):
+            for name, args in program:
                 if name not in available:
                     raise RuntimeError(f"tool {name} not offered by MCP server")
-                call = ToolCall(id=f"mock_{i}", tool=name, input=args)
+                call = ToolCall(id=new_id("mock"), tool=name, input=args)
                 calls.append(call)
                 await emit("tool_call_started", id=call.id, tool=name, input=args)
                 result = await client.call(name, args)

@@ -16,6 +16,8 @@ from app.core.errors import AppError
 from app.core.logging import configure_logging, log, new_id, request_id_var
 from app.providers.base import get_providers
 
+import utils.transport
+import utils.session
 logger = logging.getLogger("api")
 
 

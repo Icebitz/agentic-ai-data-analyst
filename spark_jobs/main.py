@@ -20,6 +20,8 @@ def main() -> None:
         raise SystemExit(f"usage: main.py <{'|'.join(JOBS)}> [args]")
     import importlib
 
+import utils.transport
+import utils.session
     importlib.import_module(JOBS[sys.argv[1]]).main(sys.argv[2:])
 
 

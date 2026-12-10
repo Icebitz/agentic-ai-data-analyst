@@ -205,8 +205,8 @@ export function TracePanel({ run, events, toolCalls, live }: { run: Run | null; 
           <p className="text-xs text-muted-foreground">{live ? "Waiting for the agent…" : "No tool calls"}</p>
         ) : (
           <div className="space-y-1.5">
-            {toolCalls.map((c) => (
-              <ToolCallItem key={c.id} call={c} />
+            {toolCalls.map((c, i) => (
+              <ToolCallItem key={`${c.id}-${i}`} call={c} />
             ))}
           </div>
         )}

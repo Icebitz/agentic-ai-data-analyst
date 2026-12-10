@@ -137,6 +137,14 @@
   [role="button"]:not(:disabled) {
     cursor: pointer;
   }
+  button,
+  [role="button"],
+  [role="tab"],
+  [role="switch"],
+  [role="menuitem"],
+  [role="option"] {
+    outline: none;
+  }
   html {
     @apply font-sans;
   }

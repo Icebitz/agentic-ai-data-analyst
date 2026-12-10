@@ -393,7 +393,10 @@ export default function ExplorerPage() {
               key={d.name}
               onClick={() => setSelected(d.name)}
               aria-current={d.name === name}
-              className={cn("w-full rounded-md border border-transparent px-2.5 py-2 text-left hover:bg-muted/50", d.name === name && "border-border bg-muted/60")}
+              className={cn(
+                "w-full rounded-md px-2.5 py-2 text-left transition-colors hover:bg-muted/60",
+                d.name === name && "bg-accent shadow-[inset_2px_0_0_0_var(--primary)]",
+              )}
             >
               <div className="flex items-center gap-1.5 text-[13px] font-medium">
                 <Database className={cn("size-3.5", d.name === name ? "text-primary" : "text-muted-foreground")} />
@@ -411,15 +414,19 @@ export default function ExplorerPage() {
 
       <div className="scrollbar-thin min-w-0 flex-1 overflow-y-auto">
         <Tabs value={tab} onValueChange={setTab} className="gap-0">
-          <div className="sticky top-0 z-10 flex h-12 items-center gap-3 border-b bg-background/95 px-6 backdrop-blur">
-            <TabsList>
-              <TabsTrigger value="schema">Schema</TabsTrigger>
-              <TabsTrigger value="preview">Preview</TabsTrigger>
-              <TabsTrigger value="quality">Quality</TabsTrigger>
-              <TabsTrigger value="compare">Compare</TabsTrigger>
-              <TabsTrigger value="sql">SQL console</TabsTrigger>
-            </TabsList>
-            {name && tab !== "compare" && tab !== "sql" && <span className="truncate font-mono text-xs text-muted-foreground">{name}</span>}
+          <div className="sticky top-0 z-10 bg-background/95 backdrop-blur">
+            <div className="relative">
+              <TabsList className={cn("px-4", name && tab !== "compare" && tab !== "sql" && "pr-44")}>
+                <TabsTrigger value="schema">Schema</TabsTrigger>
+                <TabsTrigger value="preview">Preview</TabsTrigger>
+                <TabsTrigger value="quality">Quality</TabsTrigger>
+                <TabsTrigger value="compare">Compare</TabsTrigger>
+                <TabsTrigger value="sql">SQL console</TabsTrigger>
+              </TabsList>
+              {name && tab !== "compare" && tab !== "sql" && (
+                <span className="pointer-events-none absolute top-1/2 right-6 max-w-48 -translate-y-1/2 truncate font-mono text-[11px] text-muted-foreground">{name}</span>
+              )}
+            </div>
           </div>
           <div className="p-6">
             {name && tab !== "compare" && tab !== "sql" && schema.data && (

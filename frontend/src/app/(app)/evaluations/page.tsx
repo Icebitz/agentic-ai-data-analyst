@@ -286,6 +286,7 @@ export default function EvaluationsPage() {
   };
 
   const canRun = auth?.permissions.can_run_evaluations;
+  const hasReports = !!(data && (data.golden || data.ab || data.shadow));
   return (
     <div className="scrollbar-thin h-full overflow-y-auto">
       <PageHeader
@@ -310,36 +311,39 @@ export default function EvaluationsPage() {
           )
         }
       />
-      <div className="p-6">
-        {loading && !data && <LoadingState rows={6} />}
-        {error && <ErrorState message={error} onRetry={() => void reload()} />}
-        {data?.status.error && !running && <ErrorState message={`Last run failed: ${data.status.error}`} />}
-        {data && !data.golden && !data.ab && !data.shadow && (
-          <EmptyState icon={FlaskConical} title="No evaluation reports yet" description="Run the golden suite to generate the first report." />
-        )}
-        {data && (data.golden || data.ab || data.shadow) && (
-          <Tabs defaultValue={data.golden ? "golden" : data.ab ? "ab" : "shadow"}>
-            <TabsList className="mb-4">
-              <TabsTrigger value="golden" disabled={!data.golden}>
-                Golden set
-              </TabsTrigger>
-              <TabsTrigger value="ab" disabled={!data.ab}>
-                A/B test
-              </TabsTrigger>
-              <TabsTrigger value="shadow" disabled={!data.shadow}>
-                Shadow run
-              </TabsTrigger>
-              <TabsTrigger value="history">History</TabsTrigger>
-            </TabsList>
+      {!hasReports && (loading || error || data) && (
+        <div className="space-y-4 p-6">
+          {loading && !data && <LoadingState rows={6} />}
+          {error && <ErrorState message={error} onRetry={() => void reload()} />}
+          {data?.status.error && !running && <ErrorState message={`Last run failed: ${data.status.error}`} />}
+          {data && <EmptyState icon={FlaskConical} title="No evaluation reports yet" description="Run the golden suite to generate the first report." />}
+        </div>
+      )}
+      {hasReports && data && (
+        <Tabs defaultValue={data.golden ? "golden" : data.ab ? "ab" : "shadow"} className="gap-0">
+          <TabsList className="px-4">
+            <TabsTrigger value="golden" disabled={!data.golden}>
+              Golden set
+            </TabsTrigger>
+            <TabsTrigger value="ab" disabled={!data.ab}>
+              A/B test
+            </TabsTrigger>
+            <TabsTrigger value="shadow" disabled={!data.shadow}>
+              Shadow run
+            </TabsTrigger>
+            <TabsTrigger value="history">History</TabsTrigger>
+          </TabsList>
+          <div className="space-y-4 p-6">
+            {data.status.error && !running && <ErrorState message={`Last run failed: ${data.status.error}`} />}
             <TabsContent value="golden">{data.golden && <GoldenTab g={data.golden} />}</TabsContent>
             <TabsContent value="ab">{data.ab && <AbTab ab={data.ab} />}</TabsContent>
             <TabsContent value="shadow">{data.shadow && <ShadowTab sh={data.shadow} />}</TabsContent>
             <TabsContent value="history">
               <HistoryTab history={data.history} />
             </TabsContent>
-          </Tabs>
-        )}
-      </div>
+          </div>
+        </Tabs>
+      )}
     </div>
   );
 }

@@ -41,8 +41,8 @@ function NavItem({ href, label, icon: Icon, collapsed, active }: (typeof NAV)[nu
       href={href}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "flex h-8 items-center gap-2.5 rounded-md px-2 text-[13px] text-sidebar-foreground/80 transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
-        active && "bg-sidebar-accent font-medium text-sidebar-accent-foreground",
+        "flex h-8 items-center gap-2.5 rounded-md px-2 text-[13px] text-sidebar-foreground/75 transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
+        active && "bg-sidebar-accent font-medium text-foreground shadow-[inset_2px_0_0_0_var(--primary)]",
         collapsed && "justify-center px-0",
       )}
     >
@@ -125,7 +125,14 @@ export function AppShell({ children }: { children: ReactNode }) {
           </div>
         </div>
       </aside>
-      <main className="flex min-w-0 flex-1 flex-col overflow-hidden">{auth ? children : null}</main>
+      <main className="relative flex min-w-0 flex-1 flex-col overflow-hidden">
+        {children}
+        {!auth && (
+          <div className="absolute inset-0 z-10 flex items-center justify-center bg-background">
+            <p className="text-sm text-muted-foreground">Checking session…</p>
+          </div>
+        )}
+      </main>
     </div>
   );
 }

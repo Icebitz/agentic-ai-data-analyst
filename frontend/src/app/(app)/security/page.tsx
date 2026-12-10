@@ -304,13 +304,13 @@ export default function SecurityPage() {
   return (
     <div className="scrollbar-thin h-full overflow-y-auto">
       <PageHeader title="Security & Audit" description="Deterministic RBAC, column masking, export approvals and an append-only audit trail of every tool call and decision." />
-      <div className="p-6">
-        <Tabs defaultValue="permissions">
-          <TabsList className="mb-4">
-            <TabsTrigger value="permissions">Permissions</TabsTrigger>
-            <TabsTrigger value="exports">Export approvals</TabsTrigger>
-            <TabsTrigger value="audit">Audit log</TabsTrigger>
-          </TabsList>
+      <Tabs defaultValue="permissions" className="gap-0">
+        <TabsList className="px-4">
+          <TabsTrigger value="permissions">Permissions</TabsTrigger>
+          <TabsTrigger value="exports">Export approvals</TabsTrigger>
+          <TabsTrigger value="audit">Audit log</TabsTrigger>
+        </TabsList>
+        <div className="p-6">
           <TabsContent value="permissions">
             <PermissionsTab />
           </TabsContent>
@@ -320,8 +320,8 @@ export default function SecurityPage() {
           <TabsContent value="audit">
             <AuditTab />
           </TabsContent>
-        </Tabs>
-      </div>
+        </div>
+      </Tabs>
     </div>
   );
 }

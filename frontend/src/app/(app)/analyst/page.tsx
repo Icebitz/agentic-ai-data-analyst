@@ -76,7 +76,7 @@ function TurnView({ turn, selected, onSelect }: { turn: ChatTurn; selected: bool
         onKeyDown={(e) => e.key === "Enter" && onSelect()}
         aria-label="Show execution trace for this answer"
         className={cn(
-          "rounded-lg border bg-card p-4 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
+          "rounded-lg border bg-card p-4 transition-colors outline-none",
           selected && "border-primary/40 ring-1 ring-primary/20",
         )}
       >
@@ -122,8 +122,8 @@ function TurnView({ turn, selected, onSelect }: { turn: ChatTurn; selected: bool
         {run?.error && !run.answer && <ErrorState message={run.error.message} />}
 
         {table && table.rows.length > 0 && (
-          <Tabs defaultValue={hasChart ? "chart" : "table"} className="mt-3" onClick={(e) => e.stopPropagation()}>
-            <TabsList>
+          <Tabs defaultValue={hasChart ? "chart" : "table"} className="mt-3 gap-3" onClick={(e) => e.stopPropagation()}>
+            <TabsList variant="segment">
               {hasChart && (
                 <TabsTrigger value="chart">
                   <BarChart3 /> Chart
